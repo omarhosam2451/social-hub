@@ -6,6 +6,8 @@ import Home from "../home/Home";
 import Feed from "../home/Feed";
 import Profile from "../home/Profile";
 import Notification from './../home/Notificaion';
+import PostComments from "../home/PostComments";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 const routes = createBrowserRouter([
   {
@@ -17,10 +19,16 @@ const routes = createBrowserRouter([
       { path: "register", element: <Register /> },
       {
         path: "home",
-        element: <Home />,
+        element: (
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>
+        ),
         children: [
           { index: true, element: <Feed /> },
           { path: "feed", element: <Feed /> },
+          { path: "post/:id/comments", element: <PostComments /> },
+          { path: "profile/:id?", element: <Profile /> },
           { path: "profile", element: <Profile /> },
           { path: "notification", element: <Notification /> },
         ],
@@ -30,7 +38,11 @@ const routes = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={routes} />;
+  return (
+    <>
+      <RouterProvider router={routes} />
+    </>
+  );
 }
 
 export default App;

@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "message": "success",
+  "data": {
+    "posts": [
+      {
+        "_id": "69d7a9df40873fb7bd083fad",
+        "body": "awl post",
+        "privacy": "public",
+        "user": {
+          "_id": "69d11e1c40873fb7bdfea981",
+          "name": "elfeel",
+          "username": "elfeel",
+          "photo": "https://pub-3cba56bacf9f4965bbb0989e07dada12.r2.dev/linkedPosts/default-profile.png"
+        },
+        "sharedPost": null,
+        "likes": [],
+        "createdAt": "2026-04-09T13:30:07.035Z",
+        "commentsCount": 0,
+        "topComment": null,
+        "sharesCount": 0,
+        "likesCount": 0,
+        "isShare": false,
+        "id": "69d7a9df40873fb7bd083fad",
+        "bookmarked": false
+      },
+      {
+        "_id": "69d7a75140873fb7bd082f86",
+        "body": "post",
+        "privacy": "public",
+        "user": {
+          "_id": "69d166a740873fb7bdfecf4c",
+          "name": "Mourad Zin",
+          "username": "mouradzin",
+          "photo": "https://pub-3cba56bacf9f4965bbb0989e07dada12.r2.dev/linkedPosts/default-profile.png"
+        },
+        "sharedPost": null,
+        "likes": [],
+        "createdAt": "2026-04-09T13:19:13.908Z",
+        "commentsCount": 0,
+        "topComment": null,
+        "sharesCount": 0,
+        "likesCount": 0,
+        "isShare": false,
+        "id": "69d7a75140873fb7bd082f86",
+        "bookmarked": false
+      }
+    ]
+  },
+  "meta": {
+    "pagination": {
+      "currentPage": 1,
+      "numberOfPages": 128,
+      "limit": 2,
+      "nextPage": 2,
+      "total": 256
+    }
+  }
+}

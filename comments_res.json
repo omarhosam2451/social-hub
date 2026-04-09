@@ -1,0 +1,11 @@
+{
+  "keys": [
+    "comments"
+  ],
+  "dataKeys": [
+    "success",
+    "message",
+    "data",
+    "meta"
+  ]
+}

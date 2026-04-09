@@ -11,6 +11,7 @@ import * as z from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import axios from "axios";
 import { BeatLoader } from 'react-spinners';
+import toast from 'react-hot-toast';
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -32,7 +33,6 @@ const registerSchema = z.object({
 export default function Register() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
 
   const {
     handleSubmit,
@@ -55,13 +55,12 @@ export default function Register() {
   async function sendDataRegister(values) {
     try {
       setIsLoading(true);
-      setSuccessMessage("");
       const response = await axios.post(
         "https://route-posts.routemisr.com/users/signup",
         values
       );
       console.log("✅ Registration Successful:", response.data);
-      setSuccessMessage("✅ Email registered successfully! Redirecting to login...");
+      toast.success("Account created successfully! Redirecting to login...");
       setTimeout(() => navigate("/login"), 2000);
     } catch (error) {
       const message = error.response?.data?.message?.toLowerCase() || "";
@@ -72,12 +71,9 @@ export default function Register() {
         message.includes("duplicate") ||
         message.includes("registered")
       ) {
-        setError("email", {
-          type: "manual",
-          message: "This email is already registered"
-        });
+        toast.error("This email is already registered");
       } else {
-        console.log("Other Error:", error.response?.data || error.message);
+        toast.error(error.response?.data?.message || "Registration failed. Please try again.");
       }
     } finally {
       setIsLoading(false);
@@ -148,7 +144,7 @@ export default function Register() {
                 <div className='flex text-yellow-400 mb-3 sm:mb-4 text-base sm:text-lg md:text-xl'>
                   {[...Array(5)].map((_, i) => <AiFillStar key={i} />)}
                 </div>
-                <p className='text-white/90 text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6 italic font-light font-semibold'>
+                <p className='text-white/90 text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6 italic font-light'>
                   "SocialHub has completely changed how I connect with friends and discover new communities. The experience is seamless!"
                 </p>
                 <div className='flex items-center gap-3 sm:gap-4'>
@@ -192,13 +188,6 @@ export default function Register() {
             <p className="relative text-center mb-6 text-gray-500 mt-6 before:absolute before:top-1/2 before:left-0 before:w-1/3 before:h-px before:bg-gray-300 after:absolute after:top-1/2 after:right-0 after:w-1/3 after:h-px after:bg-gray-300">
               or continue with email
             </p>
-
-            {/* ✅ Green Success Message */}
-            {successMessage && (
-              <div className="mb-4 px-4 py-3 rounded-xl bg-green-100 border border-green-400 text-green-700 text-sm font-medium text-center">
-                {successMessage}
-              </div>
-            )}
 
             <form onSubmit={handleSubmit(sendDataRegister)} className="mt-4 space-y-4">
 
@@ -293,7 +282,7 @@ export default function Register() {
                 disabled={!isValid || isLoading}
                 className={`w-full mt-4 py-3 rounded-2xl flex items-center justify-center gap-2 transition ${
                   isValid && !isLoading
-                    ? "bg-gradient-to-r from-gray-500 to-gray-600 text-white cursor-pointer hover:from-gray-600 hover:to-gray-700"
+                    ? "bg-linear-to-r from-gray-500 to-gray-600 text-white cursor-pointer hover:from-gray-600 hover:to-gray-700"
                     : "bg-gray-300 text-gray-500 cursor-not-allowed"
                 }`}
               >

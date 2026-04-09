@@ -21,6 +21,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { BeatLoader } from "react-spinners";
 import { AuthContext } from "../context/AuthContext";
+import toast from "react-hot-toast";
 
 const loginSchema = z.object({
   email: z.string().email("Enter a valid email"),
@@ -59,6 +60,7 @@ export default function Login() {
       const token = response?.data?.data?.token;
       localStorage.setItem("token", token);
       setToken(token); 
+      toast.success("Login Successful! Welcome back.");
       navigate("/home");
     } catch (error) {
       const message = error.response?.data?.message?.toLowerCase() || "";
@@ -67,15 +69,9 @@ export default function Login() {
         message.includes("not found") ||
         message.includes("invalid")
       ) {
-        setError("email", {
-          type: "manual",
-          message: "Invalid email or password",
-        });
+        toast.error("Invalid email or password");
       } else {
-        setError("email", {
-          type: "manual",
-          message: "Something went wrong. Please try again.",
-        });
+        toast.error(error.response?.data?.message || "Something went wrong. Please try again.");
       }
     }
   }
