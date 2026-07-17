@@ -12,10 +12,30 @@ export default function PostComments() {
   const { id } = useParams();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+<<<<<<< HEAD
   const { user } = useContext(AuthContext);
   const fileInputRef = useRef(null);
 
   const currentUserId = user?.id || user?._id || user?.userId || user?.sub;
+=======
+  const fileInputRef = useRef(null);
+
+  // Fetch true database ID for current user to ensure accurate ownership checks
+  const { data: profileData } = useQuery({
+    queryKey: ["currentUserProfile"],
+    queryFn: async () => {
+      const token = localStorage.getItem("token");
+      if (!token) return null;
+      const res = await axios.get(`${BASE_URL}/users/profile-data`, { headers: { token } });
+      return res.data?.user || res.data?.data?.user;
+    },
+    staleTime: 1000 * 60 * 60, // 1 hour
+  });
+
+  const { user } = useContext(AuthContext);
+  // Fallback to token decoded id if profile hasn't loaded yet
+  const currentUserId = profileData?._id || user?.user || user?.id || user?._id || user?.userId || user?.sub;
+>>>>>>> 9790494 (improvments commit)
 
   const [newComment, setNewComment] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
@@ -24,6 +44,31 @@ export default function PostComments() {
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editCommentContent, setEditCommentContent] = useState("");
 
+<<<<<<< HEAD
+=======
+  // Fetch the post to determine ownership
+  const fetchPost = async () => {
+    const token = localStorage.getItem("token");
+    const response = await axios.get(`${BASE_URL}/posts/${id}`, { headers: { token } });
+    return response.data?.data?.post || response.data?.post || response.data?.data || response.data || null;
+  };
+
+  const { data: post } = useQuery({
+    queryKey: ["post", id],
+    queryFn: fetchPost,
+    staleTime: 1000 * 60 * 5,
+    enabled: !!id,
+  });
+
+  const postOwnerId = post?.user?._id || post?.user?.id || post?.user;
+  const isPostOwner = currentUserId && (
+    currentUserId === postOwnerId ||
+    currentUserId === post?.user?._id ||
+    currentUserId === post?.user?.id ||
+    currentUserId === post?.user
+  );
+
+>>>>>>> 9790494 (improvments commit)
   const fetchComments = async () => {
     const token = localStorage.getItem("token");
     const response = await axios.get(
@@ -40,6 +85,10 @@ export default function PostComments() {
     enabled: !!id,
   });
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 9790494 (improvments commit)
   const addCommentMutation = useMutation({
     mutationFn: async (formData) => {
       const token = localStorage.getItem("token");
@@ -47,10 +96,14 @@ export default function PostComments() {
         `${BASE_URL}/posts/${id}/comments`,
         formData,
         { 
+<<<<<<< HEAD
           headers: { 
             token,
             "Content-Type": "multipart/form-data"
           } 
+=======
+          headers: { token } 
+>>>>>>> 9790494 (improvments commit)
         }
       );
     },
@@ -77,10 +130,14 @@ export default function PostComments() {
         `${BASE_URL}/posts/${id}/comments/${commentId}`,
         formData,
         { 
+<<<<<<< HEAD
           headers: { 
             token,
             "Content-Type": "multipart/form-data" 
           } 
+=======
+          headers: { token } 
+>>>>>>> 9790494 (improvments commit)
         }
       );
     },
@@ -130,7 +187,11 @@ export default function PostComments() {
         if (!old) return [];
         return old.map(c => {
           if (c._id === commentId) {
+<<<<<<< HEAD
             const isLiked = c.likedByMe || c.likes?.some(l => l._id === currentUserId);
+=======
+            const isLiked = c.likedByMe || c.likes?.some(l => l === currentUserId || l._id === currentUserId);
+>>>>>>> 9790494 (improvments commit)
             return {
               ...c,
               likedByMe: !isLiked,
@@ -169,7 +230,13 @@ export default function PostComments() {
     if (!newComment.trim() && !selectedImage) return;
 
     const formData = new FormData();
+<<<<<<< HEAD
     formData.append("content", newComment);
+=======
+    if (newComment.trim()) {
+      formData.append("content", newComment);
+    }
+>>>>>>> 9790494 (improvments commit)
     if (selectedImage) {
       formData.append("image", selectedImage);
     }
@@ -269,7 +336,20 @@ export default function PostComments() {
         )}
 
         {comments.map((c) => {
+<<<<<<< HEAD
           const isCommentOwner = currentUserId && currentUserId === c.commentCreator?._id;
+=======
+          const isCommentOwner = currentUserId && (
+            currentUserId === c.commentCreator?._id || 
+            currentUserId === c.commentCreator?.id || 
+            currentUserId === c.commentCreator ||
+            currentUserId === c.user?._id ||
+            currentUserId === c.user?.id ||
+            currentUserId === c.user
+          );
+          const canDelete = isCommentOwner || isPostOwner;
+          const canEdit = isCommentOwner;
+>>>>>>> 9790494 (improvments commit)
           const isEditing = editingCommentId === c._id;
 
           return (
@@ -316,9 +396,17 @@ export default function PostComments() {
                       </div>
                     </div>
                   ) : (
+<<<<<<< HEAD
                     <p className="text-sm text-gray-700 leading-relaxed">
                       {c.content}
                     </p>
+=======
+                    c.content && (
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        {c.content}
+                      </p>
+                    )
+>>>>>>> 9790494 (improvments commit)
                   )}
                 </div>
                 {c.image && (
@@ -332,7 +420,11 @@ export default function PostComments() {
                   <button
                     onClick={() => likeCommentMutation.mutate(c._id)}
                     className={`flex items-center gap-1 text-xs transition-colors cursor-pointer ${
+<<<<<<< HEAD
                       c.likedByMe || (c.likes?.some(l => l._id === currentUserId)) 
+=======
+                      c.likedByMe || (c.likes?.some(l => l === currentUserId || l._id === currentUserId)) 
+>>>>>>> 9790494 (improvments commit)
                         ? "text-blue-600 font-bold" 
                         : "text-gray-500 hover:text-blue-600"
                     }`}
@@ -340,6 +432,7 @@ export default function PostComments() {
                     <FaThumbsUp size={12} />
                     <span>Like{c.likesCount ? ` (${c.likesCount})` : ""}</span>
                   </button>
+<<<<<<< HEAD
                   {!isEditing && (
                     <>
                       <button
@@ -357,6 +450,25 @@ export default function PostComments() {
                         <span>Delete</span>
                       </button>
                     </>
+=======
+                  {!isEditing && canEdit && (
+                    <button
+                      onClick={() => handleStartEdit(c)}
+                      className="flex items-center gap-1 text-xs text-gray-500 hover:text-blue-600 transition-colors cursor-pointer"
+                    >
+                      <span>Edit</span>
+                    </button>
+                  )}
+                  {!isEditing && canDelete && (
+                    <button
+                      onClick={() => handleDeleteComment(c._id)}
+                      className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 transition-colors cursor-pointer"
+                      disabled={deleteCommentMutation.isPending}
+                    >
+                      <FaTrash size={11} />
+                      <span>Delete</span>
+                    </button>
+>>>>>>> 9790494 (improvments commit)
                   )}
                 </div>
               </div>

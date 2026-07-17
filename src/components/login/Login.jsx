@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 import React, { useContext } from "react";
+=======
+
+import React, { useContext, useState } from "react";
+>>>>>>> 9790494 (improvments commit)
 import imgBg from "../../assets/images/backgroundImage.png";
 import avatar from "../../assets/images/avatar1.png";
 import {
@@ -10,6 +15,11 @@ import {
   FaGoogle,
   FaFacebookF,
   FaLock,
+<<<<<<< HEAD
+=======
+  FaEye,
+  FaEyeSlash,
+>>>>>>> 9790494 (improvments commit)
 } from "react-icons/fa";
 import { AiFillStar } from "react-icons/ai";
 import { Link, useNavigate } from "react-router-dom";
@@ -36,6 +46,11 @@ const loginSchema = z.object({
 export default function Login() {
   const { setToken } = useContext(AuthContext);
   const navigate = useNavigate();
+<<<<<<< HEAD
+=======
+  const [showPassword, setShowPassword] = useState(false);
+  const [apiError, setApiError] = useState("");
+>>>>>>> 9790494 (improvments commit)
 
   const {
     handleSubmit,
@@ -52,6 +67,10 @@ export default function Login() {
   });
 
   async function sendDataToLogin(loginData) {
+<<<<<<< HEAD
+=======
+    setApiError("");
+>>>>>>> 9790494 (improvments commit)
     try {
       const response = await axios.post(
         "https://route-posts.routemisr.com/users/signin",
@@ -69,9 +88,18 @@ export default function Login() {
         message.includes("not found") ||
         message.includes("invalid")
       ) {
+<<<<<<< HEAD
         toast.error("Invalid email or password");
       } else {
         toast.error(error.response?.data?.message || "Something went wrong. Please try again.");
+=======
+        setApiError("Invalid email or password");
+        toast.error("Invalid email or password");
+      } else {
+        const errorMsg = error.response?.data?.message || "Something went wrong. Please try again.";
+        setApiError(errorMsg);
+        toast.error(errorMsg);
+>>>>>>> 9790494 (improvments commit)
       }
     }
   }
@@ -214,6 +242,14 @@ export default function Login() {
           </p>
 
           <form onSubmit={handleSubmit(sendDataToLogin)}>
+<<<<<<< HEAD
+=======
+            {apiError && (
+              <div className="mb-4 px-4 py-3 rounded-xl bg-red-100 border border-red-400 text-red-700 text-sm font-medium text-center">
+                {apiError}
+              </div>
+            )}
+>>>>>>> 9790494 (improvments commit)
             <label htmlFor="email" className="block text-neutral-600 text-sm mb-1">
               Email Address
             </label>
@@ -239,10 +275,24 @@ export default function Login() {
               <input
                 {...register("password")}
                 id="password"
+<<<<<<< HEAD
                 type="password"
                 className="bg-transparent outline-none flex-1 text-sm"
                 placeholder="Enter your password"
               />
+=======
+                type={showPassword ? "text" : "password"}
+                className="bg-transparent outline-none flex-1 text-sm"
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="text-neutral-400 hover:text-neutral-600 transition ml-2 cursor-pointer"
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+>>>>>>> 9790494 (improvments commit)
             </div>
             {errors.password && (
               <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>

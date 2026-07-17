@@ -1,7 +1,11 @@
 import React, { useState } from 'react'
 import imgBg from "../../assets/images/backgroundImage.png"
 import avatar from "../../assets/images/avatar1.png"
+<<<<<<< HEAD
 import { FaCommentDots, FaImage, FaBell, FaUsers, FaHeart, FaGoogle, FaFacebookF, FaLock } from 'react-icons/fa';
+=======
+import { FaCommentDots, FaImage, FaBell, FaUsers, FaHeart, FaGoogle, FaFacebookF, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
+>>>>>>> 9790494 (improvments commit)
 import { AiFillStar } from 'react-icons/ai';
 import { Link, useNavigate } from 'react-router-dom';
 import { MdOutlineEmail } from 'react-icons/md';
@@ -33,6 +37,11 @@ const registerSchema = z.object({
 export default function Register() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
+<<<<<<< HEAD
+=======
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRePassword, setShowRePassword] = useState(false);
+>>>>>>> 9790494 (improvments commit)
 
   const {
     handleSubmit,
@@ -225,10 +234,24 @@ export default function Register() {
                   <FaLock className="text-neutral-400 mr-2 text-sm" />
                   <input
                     {...register("password")}
+<<<<<<< HEAD
                     type="password"
                     placeholder="Create a strong password"
                     className="bg-transparent outline-none flex-1 text-sm"
                   />
+=======
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Create a strong password"
+                    className="bg-transparent outline-none flex-1 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-neutral-400 hover:text-neutral-600 transition ml-2 cursor-pointer"
+                  >
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+>>>>>>> 9790494 (improvments commit)
                 </div>
                 {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>}
               </div>
@@ -239,10 +262,24 @@ export default function Register() {
                   <FaLock className="text-neutral-400 mr-2 text-sm" />
                   <input
                     {...register("rePassword")}
+<<<<<<< HEAD
                     type="password"
                     placeholder="Confirm your password"
                     className="bg-transparent outline-none flex-1 text-sm"
                   />
+=======
+                    type={showRePassword ? "text" : "password"}
+                    placeholder="Confirm your password"
+                    className="bg-transparent outline-none flex-1 text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowRePassword(!showRePassword)}
+                    className="text-neutral-400 hover:text-neutral-600 transition ml-2 cursor-pointer"
+                  >
+                    {showRePassword ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+>>>>>>> 9790494 (improvments commit)
                 </div>
                 {errors.rePassword && <p className="text-red-500 text-xs mt-1">{errors.rePassword.message}</p>}
               </div>
@@ -270,7 +307,11 @@ export default function Register() {
                       <option value="">Select your gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
+<<<<<<< HEAD
                       <option value="other">Other</option>
+=======
+
+>>>>>>> 9790494 (improvments commit)
                     </select>
                   </div>
                   {errors.gender && <p className="text-red-500 text-xs mt-1">{errors.gender.message}</p>}

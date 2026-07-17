@@ -3,6 +3,10 @@ import axios from "axios";
 import { FaImage, FaTimes } from "react-icons/fa";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import PostCard from "./PostCard";
+<<<<<<< HEAD
+=======
+import toast from "react-hot-toast";
+>>>>>>> 9790494 (improvments commit)
 
 const BASE_URL = "https://route-posts.routemisr.com";
 
@@ -29,10 +33,14 @@ export default function Feed() {
     mutationFn: async (formData) => {
       const token = localStorage.getItem("token");
       return axios.post(`${BASE_URL}/posts`, formData, { 
+<<<<<<< HEAD
         headers: { 
           token,
           "Content-Type": "multipart/form-data"
         } 
+=======
+        headers: { token } 
+>>>>>>> 9790494 (improvments commit)
       });
     },
     onSuccess: () => {
@@ -40,6 +48,14 @@ export default function Feed() {
       setNewPostBody("");
       setSelectedImage(null);
       setImagePreview(null);
+<<<<<<< HEAD
+=======
+      toast.success("Post created successfully!");
+    },
+    onError: (err) => {
+      console.error("Create post error:", err?.response?.status, err?.response?.data || err.message);
+      toast.error(err?.response?.data?.message || "Failed to create post. Please try again.");
+>>>>>>> 9790494 (improvments commit)
     },
   });
 
@@ -60,7 +76,12 @@ export default function Feed() {
     if (!newPostBody.trim() && !selectedImage) return;
 
     const formData = new FormData();
+<<<<<<< HEAD
     formData.append("body", newPostBody);
+=======
+    // API requires body to be non-empty, send a space if only posting an image
+    formData.append("body", newPostBody.trim() || " ");
+>>>>>>> 9790494 (improvments commit)
     if (selectedImage) {
       formData.append("image", selectedImage);
     }

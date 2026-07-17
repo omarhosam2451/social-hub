@@ -1,7 +1,12 @@
 import { useState, useRef, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+<<<<<<< HEAD
 import { FaImage, FaTimes } from "react-icons/fa";
+=======
+import { FaImage, FaTimes, FaShare } from "react-icons/fa";
+import toast from "react-hot-toast";
+>>>>>>> 9790494 (improvments commit)
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "../src/components/context/AuthContext";
 
@@ -60,6 +65,11 @@ export default function PostCard({ post, queryKeyToInvalidate = ["posts"] }) {
 
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(post.likesCount || post.likes?.length || 0);
+<<<<<<< HEAD
+=======
+  const [sharing, setSharing] = useState(false);
+  const [shareCount, setShareCount] = useState(post.sharesCount || post.shares?.length || 0);
+>>>>>>> 9790494 (improvments commit)
 
   const deleteMutation = useMutation({
     mutationFn: async (postId) => {
@@ -78,10 +88,14 @@ export default function PostCard({ post, queryKeyToInvalidate = ["posts"] }) {
     mutationFn: async ({ postId, formData }) => {
       const token = localStorage.getItem("token");
       return axios.put(`${BASE_URL}/posts/${postId}`, formData, { 
+<<<<<<< HEAD
         headers: { 
           token,
           "Content-Type": "multipart/form-data"
         } 
+=======
+        headers: { token } 
+>>>>>>> 9790494 (improvments commit)
       });
     },
     onSuccess: () => {
@@ -138,6 +152,26 @@ export default function PostCard({ post, queryKeyToInvalidate = ["posts"] }) {
     setMenuOpen(false);
   }
 
+<<<<<<< HEAD
+=======
+  async function handleShare() {
+    if (sharing) return;
+    setSharing(true);
+    try {
+      const token = localStorage.getItem("token");
+      await axios.post(`${BASE_URL}/posts/${post._id}/share`, {}, { headers: { token } });
+      setShareCount((prev) => prev + 1);
+      toast.success("Post shared successfully!");
+      queryClient.invalidateQueries({ queryKey: queryKeyToInvalidate });
+    } catch (err) {
+      const msg = err.response?.data?.message || "Failed to share post";
+      toast.error(msg);
+    } finally {
+      setSharing(false);
+    }
+  }
+
+>>>>>>> 9790494 (improvments commit)
   async function handleSaveEdit(e) {
     e.preventDefault();
     if (!editBody.trim() && !editImage) return;
@@ -334,8 +368,14 @@ export default function PostCard({ post, queryKeyToInvalidate = ["posts"] }) {
             <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-500 text-[10px] text-white">👍</span>
             <span>{likeCount}</span>
           </div>
+<<<<<<< HEAD
           <div className="text-[13px] text-gray-500">
             <span>{post.commentsCount || 0} comments</span>
+=======
+          <div className="flex items-center gap-3 text-[13px] text-gray-500">
+            <span>{post.commentsCount || 0} comments</span>
+            {shareCount > 0 && <span>{shareCount} shares</span>}
+>>>>>>> 9790494 (improvments commit)
           </div>
         </div>
 
@@ -351,15 +391,24 @@ export default function PostCard({ post, queryKeyToInvalidate = ["posts"] }) {
               onClick: () => navigate(`/home/post/${post._id}/comments`),
               active: false,
             },
+<<<<<<< HEAD
             { label: "Share", onClick: () => {}, active: false },
           ].map(({ label, onClick, active }) => (
+=======
+            { label: sharing ? "Sharing..." : "Share", onClick: handleShare, active: false, icon: <FaShare className="text-xs" /> },
+          ].map(({ label, onClick, active, icon }) => (
+>>>>>>> 9790494 (improvments commit)
             <button
               key={label}
               onClick={onClick}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer
                 ${active ? "text-blue-600" : "text-gray-500 hover:bg-gray-50 hover:text-blue-600"}`}
             >
+<<<<<<< HEAD
               {label}
+=======
+              {icon} {label}
+>>>>>>> 9790494 (improvments commit)
             </button>
           ))}
         </div>
