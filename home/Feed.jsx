@@ -7,7 +7,7 @@ import PostCard from "./PostCard";
 =======
 import toast from "react-hot-toast";
 >>>>>>> 9790494 (improvments commit)
-
+// comment: The base URL for the API endpoint
 const BASE_URL = "https://route-posts.routemisr.com";
 
 export default function Feed() {
